@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debt Payoff Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Debt Payoff Planner</h1>
+      <p class="subtitle">Compare strategies and find the fastest way to become debt-free</p>
+    </header>
+
+    <section class="card" id="debt-form-section">
+      <h2>Add a Debt</h2>
+      <form id="debt-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="debt-name">Debt Name</label>
+            <input type="text" id="debt-name" placeholder="e.g. Credit Card" required>
+          </div>
+          <div class="form-group">
+            <label for="debt-balance">Balance ($)</label>
+            <input type="number" id="debt-balance" placeholder="5000" min="0.01" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="debt-rate">Interest Rate (% APR)</label>
+            <input type="number" id="debt-rate" placeholder="19.99" min="0" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="debt-minimum">Minimum Payment ($)</label>
+            <input type="number" id="debt-minimum" placeholder="100" min="1" step="0.01" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Debt</button>
+      </form>
+    </section>
+
+    <section class="card" id="debts-list-section" style="display:none;">
+      <h2>Your Debts</h2>
+      <div class="table-wrap">
+        <table id="debts-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Balance</th>
+              <th>APR</th>
+              <th>Min Payment</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="debts-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td id="total-balance">$0.00</td>
+              <td>—</td>
+              <td id="total-minimum">$0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="extra-payment-row">
+        <div class="form-group">
+          <label for="extra-payment">Extra Monthly Payment ($)</label>
+          <input type="number" id="extra-payment" placeholder="0" min="0" step="0.01" value="0">
+        </div>
+        <button class="btn btn-primary" id="calculate-btn">Calculate Payoff Plan</button>
+      </div>
+    </section>
+
+    <section class="card" id="comparison-section" style="display:none;">
+      <h2>Strategy Comparison</h2>
+      <div class="comparison-grid">
+        <div class="comparison-card avalanche">
+          <h3>Avalanche</h3>
+          <p class="strategy-desc">Highest interest rate first</p>
+          <div class="stat">
+            <span class="stat-label">Total Interest</span>
+            <span class="stat-value" id="avalanche-interest">$0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total Paid</span>
+            <span class="stat-value" id="avalanche-total">$0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Months to Payoff</span>
+            <span class="stat-value" id="avalanche-months">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Debt-Free Date</span>
+            <span class="stat-value" id="avalanche-date">—</span>
+          </div>
+        </div>
+        <div class="comparison-card snowball">
+          <h3>Snowball</h3>
+          <p class="strategy-desc">Lowest balance first</p>
+          <div class="stat">
+            <span class="stat-label">Total Interest</span>
+            <span class="stat-value" id="snowball-interest">$0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total Paid</span>
+            <span class="stat-value" id="snowball-total">$0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Months to Payoff</span>
+            <span class="stat-value" id="snowball-months">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Debt-Free Date</span>
+            <span class="stat-value" id="snowball-date">—</span>
+          </div>
+        </div>
+      </div>
+      <div id="savings-banner" class="savings-banner" style="display:none;"></div>
+    </section>
+
+    <section class="card" id="schedule-section" style="display:none;">
+      <h2>Monthly Payment Schedule</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="avalanche-schedule">Avalanche</button>
+        <button class="tab" data-tab="snowball-schedule">Snowball</button>
+      </div>
+      <div class="table-wrap">
+        <table id="avalanche-schedule" class="schedule-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Debt</th>
+              <th>Payment</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Remaining</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <table id="snowball-schedule" class="schedule-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Debt</th>
+              <th>Payment</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Remaining</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>Debt Payoff Planner &mdash; Your data stays in your browser.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
